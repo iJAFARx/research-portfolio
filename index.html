@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jafar Mahmoud’s research portfolio. Multimodal AI, tool-using agents, thesis results, publications, and selected software projects.">
+<title>Jafar Mahmoud | Research Portfolio</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #222139;
+  --muted: #55566e;
+  --line: #c8cadd;
+  --paper: #f7f8ff;
+  --white: #fff;
+  --indigo: #252448;
+  --bright: #fbb479;
+  --accent: #97380d;
+  --measure: 68ch;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+::selection { background: #ffdbb8; color: #222139; }
+a { color: var(--accent); text-underline-offset: .23em; text-decoration-thickness: .07em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 3rem, 73rem); margin-inline: auto; }
+.skip { position: absolute; inset: .5rem auto auto .75rem; z-index: 2; padding: .5rem 1rem; transform: translateY(-180%); background: var(--white); }
+.skip:focus { transform: none; }
+
+.masthead { border-top: 5px solid var(--indigo); border-bottom: 1px solid var(--line); }
+.masthead .wrap { min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; gap: .3rem 1.5rem; }
+.brand { color: var(--ink); text-decoration: none; font-size: .9rem; font-weight: 750; }
+.languages { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .85rem; }
+.language-choice, .switch-full {
+  font-family: inherit;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.language-choice { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: .84rem; }
+.language-choice:hover, .language-choice[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.language-choice[aria-pressed="true"] { font-weight: 720; }
+.switch-full { color: var(--accent); font-size: inherit; text-decoration: underline; text-underline-offset: .23em; }
+.switch-full:hover { text-decoration-thickness: .14em; }
+
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(13rem, 1fr); column-gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(3.3rem, 7.5vw, 6.35rem) clamp(3rem, 6vw, 5.1rem); align-items: end; }
+h1, h2, h3 { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.037em; text-wrap: balance; }
+h1 { font-size: clamp(3.25rem, 7.4vw, 6rem); line-height: .98; }
+h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.07; }
+h3 { font-size: 1.11rem; line-height: 1.4; }
+p { margin: .6rem 0 0; }
+.lead { max-width: 36ch; margin-top: 1.15rem; font-size: clamp(1.12rem, 1.6vw, 1.42rem); line-height: 1.48; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; align-items: center; margin-top: 1.65rem; }
+.primary { display: inline-flex; align-items: center; justify-content: center; padding: .58rem 1rem; min-height: 2.85rem; background: var(--indigo); color: var(--white); border-radius: .2rem; text-decoration: none; font-weight: 650; font-size: .9rem; }
+.primary:hover { background: #39365f; }
+.text-link { font-size: .91rem; font-weight: 680; }
+.profile { margin: 0; border-top: 1px solid var(--line); }
+.profile div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.profile dt { color: var(--muted); font-size: .78rem; font-weight: 670; }
+.profile dd { margin: .12rem 0 0; font-size: .98rem; line-height: 1.45; }
+
+.thesis-band { background: var(--indigo); color: #fff; }
+.thesis-band :focus-visible { outline-color: var(--bright); }
+.thesis-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 7vw, 6.5rem); padding-block: clamp(2.4rem, 5vw, 4rem); align-items: center; }
+.thesis-band h2 { margin-bottom: .7rem; }
+.thesis-band p { color: #e2e3f4; max-width: 51ch; }
+.thesis-band .byline { color: #e2e3f4; font-size: .88rem; margin-top: 1.1rem; }
+.measurements { margin: 0; min-width: 0; }
+.measurements figcaption { color: #fff; margin-bottom: .7rem; font-size: .88rem; font-weight: 720; }
+.measurements table { width: 100%; border-collapse: collapse; table-layout: auto; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.measurements :is(td,th) { padding: .5rem .35rem .5rem 0; text-align: start; border-bottom: 1px solid #6b6a95; }
+.measurements tr :is(td,th):first-child { padding-inline-end: .8rem; }
+.measurements tr :is(td,th):last-child { padding-inline-end: 0; }
+.measurements thead th { color: #e2e3f4; font-size: .77rem; font-weight: 550; }
+.measurements tbody tr:last-child td { color: var(--bright); }
+.measurements .caveat { margin-top: .8rem; font-size: .82rem; line-height: 1.5; color: #e2e3f4; }
+
+.document { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; gap: clamp(2rem, 5vw, 5.5rem); }
+.contents { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 1.15rem; margin-top: clamp(3rem, 6.5vw, 5.25rem); border-top: 2px solid var(--indigo); padding-top: .75rem; }
+.contents h2 { font: 730 .87rem/1.5 var(--sans); letter-spacing: 0; }
+.contents ul { list-style: none; padding: 0; margin: .35rem 0 0; }
+.contents a { display: flex; align-items: center; min-height: 2.1rem; font-size: .85rem; color: var(--muted); text-decoration: none; }
+.contents a:hover { color: var(--accent); text-decoration: underline; }
+.entries { grid-column: 1; grid-row: 1; min-width: 0; }
+.section { padding-block: clamp(2.8rem, 6vw, 4.8rem); border-bottom: 1px solid var(--line); }
+.section:last-child { border-bottom: 0; }
+.section > h2 { margin: 0 0 1.35rem; }
+.section > p, .item p { max-width: var(--measure); }
+.item { border-top: 1px solid var(--line); padding: 1rem 0; display: grid; grid-template-columns: minmax(8.5rem, .6fr) minmax(0, 2fr); gap: .2rem clamp(1rem, 3vw, 2rem); }
+.item > div { grid-column: 2; }
+.item:last-child { padding-bottom: 0; }
+.item .meta { color: var(--muted); margin: .18rem 0 0; font-size: .82rem; line-height: 1.4; }
+.item p { margin-top: .33rem; }
+.item .resource { margin-top: .5rem; }
+.highlight { margin-top: 1.35rem; padding: 1rem 1.2rem; border: 1px solid var(--line); background: #eef0fc; }
+.highlight p { max-width: var(--measure); }
+.list { margin: .35rem 0 0; padding-inline-start: 1.22rem; }
+.list li + li { margin-top: .34rem; }
+
+.summary-label { margin-top: 1.25rem; color: var(--muted); font-size: .89rem; }
+.summary-main { max-width: 49rem; margin-inline: auto; }
+.summary-main .section:first-child { padding-top: 2.8rem; }
+.site-footer { border-top: 1px solid var(--line); }
+.site-footer .wrap { min-height: 4.55rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1.5rem; padding-block: .8rem; color: var(--muted); font-size: .86rem; }
+.site-footer p { margin: 0; }
+
+[lang="zh-Hans"] h1, [lang="zh-Hans"] h2 { font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", var(--serif); letter-spacing: 0; }
+[lang="zh-Hans"] h1 { line-height: 1.18; }
+[lang="zh-Hans"] .lead { max-width: 30em; }
+@media (max-width: 58rem) { .document { grid-template-columns: minmax(0, 1fr) 9rem; gap: 1.75rem; } }
+@media (max-width: 46rem) {
+  .wrap { width: calc(100% - 2.25rem); }
+  .hero { grid-template-columns: minmax(0, 1fr); row-gap: 1.65rem; }
+  .profile div { padding-block: .55rem; }
+  .thesis-grid { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .document { display: block; }
+  .contents { position: static; margin-top: 1.6rem; }
+  .contents ul { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
+  .contents a { min-height: 2.4rem; }
+  .document .section:first-child { padding-top: 2rem; }
+}
+@media (max-width: 32rem) {
+  .masthead .wrap { display: block; padding-top: .65rem; }
+  .languages { gap: 0 .75rem; }
+  .language-choice { font-size: .81rem; }
+  .hero { padding-block: 2.55rem 2.6rem; }
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .item > div { grid-column: 1; }
+  .item .meta { margin: 0; }
+  .measurements :is(td,th) { padding-inline-end: .25rem; }
+  .measurements tr :is(td,th):first-child { padding-inline-end: .4rem; }
+}
+@media print {
+  :root { --paper: #fff; --ink: #171723; --muted: #3e3e51; }
+  @page { margin: .55in; }
+  body { font-size: 10pt; line-height: 1.45; }
+  .wrap { width: 100%; }
+  .masthead, .hero-actions, .contents, .skip, .site-footer { display: none; }
+  .hero, .thesis-grid { display: block; padding-block: .1in; }
+  .hero h1 { font-size: 30pt; }
+  h2 { font-size: 20pt; }
+  .lead { font-size: 12pt; }
+  .profile { margin-top: .08in; }
+  .profile div { padding-block: .04in; }
+  .thesis-band, .thesis-band p, .thesis-band .byline, .measurements :is(figcaption,thead th,.caveat), .measurements tbody tr:last-child td { background: #fff; color: var(--ink); }
+  .measurements { margin-top: .1in; }
+  .document { display: block; }
+  .section { padding-block: .15in; }
+  .section > h2 { margin-bottom: .09in; }
+  .item { padding: .07in 0; }
+  .hero, .thesis-band, .item, .highlight { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+<noscript><style>.languages, .switch-full { display: none; }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="masthead" id="top"><div class="wrap">
+<a class="brand" href="#top" lang="en">Jafar Mahmoud</a>
+<nav class="languages" aria-label="Site language"><button class="language-choice" type="button" data-language="en" lang="en" aria-pressed="true">English</button><button class="language-choice" type="button" data-language="zh-Hans" lang="zh-Hans" aria-pressed="false">简体中文</button><button class="language-choice" type="button" data-language="fr" lang="fr" aria-pressed="false">Français</button><button class="language-choice" type="button" data-language="de" lang="de" aria-pressed="false">Deutsch</button><button class="language-choice" type="button" data-language="da" lang="da" aria-pressed="false">Dansk</button></nav>
+</div></header>
+<main id="main" tabindex="-1"><div lang="en" data-title="Jafar Mahmoud | Research Portfolio" data-skip="Skip to main content"
+ data-nav="Site language" data-top="Back to top">
+<div class="hero wrap"><div><h1 lang="en" tabindex="-1">Jafar Mahmoud</h1>
+<p class="lead">I build and evaluate AI systems that combine text and images, use tools, and show what evidence supports their answers.</p>
+<div class="hero-actions"><a href="#thesis" class="primary">See thesis results</a><a href="#papers" class="text-link">View publications</a></div>
+
+</div><dl class="profile"><div><dt>Education</dt><dd>M.Eng. in Computer Science and Technology</dd></div><div><dt>University</dt><dd>Central China Normal University · Wuhan, China</dd></div><div><dt>Research focus</dt><dd>Multimodal AI · Tool-using agents · Human–AI collaboration</dd></div></dl></div><section class="thesis-band" id="thesis"><div class="thesis-grid wrap">
+<div><h2>Can slide assessment generalize to new decks?</h2><p>For my master’s thesis, I designed a rubric for text quality, visual design, and overall quality. I used cross-attention to combine DeBERTa-v3-large text tokens and ViT-L/16 image patches.</p><p class="byline">Master’s thesis · Central China Normal University · Supervisor: Prof. Xinguo Yu</p></div>
+<figure class="measurements"><figcaption id="thesis-table-label">Overall slide scores</figcaption>
+<table aria-labelledby="thesis-table-label"><thead><tr><th scope="col">Evaluation set</th><th scope="col">Pearson r</th><th scope="col">MAE</th></tr></thead><tbody><tr><th scope="row">Held-out · 63 slides</th><td>0.9721</td><td>0.0188</td></tr><tr><th scope="row">External · 24 slides</th><td>0.901</td><td>0.0227</td></tr></tbody></table>
+<p class="caveat">The external test used 24 slides from six unseen presentations. Performance fell on that set. Its size limits conclusions about generalization.</p></figure></div></section><div class="document wrap"><nav class="contents" aria-label="Portfolio sections"><h2>On this page</h2><ul><li><a href="#papers">Publications &amp; manuscript</a></li><li><a href="#research">Research interests</a></li><li><a href="#projects">Selected projects</a></li><li><a href="#education">Education</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills &amp; languages</a></li><li><a href="#credentials">Honors, training &amp; service</a></li></ul></nav><div class="entries"><section class="section" id="papers"><h2>Publications &amp; manuscript</h2><article class="item"><p class="meta">Published · IEEE IEIR 2025</p><div><h3 lang="en">AI Augmented Research Task Computing: Automating Literature Discovery and Knowledge Mapping</h3><p>Jafar Mahmoud · Conference proceedings, pp. 1–5.</p><p class="resource"><a href="https://doi.org/10.1109/IEIR67391.2025.11491242">View DOI record</a></p></div></article><article class="item"><p class="meta">Thesis-derived manuscript</p><div><h3 lang="en">Robust Multimodal Assessment of Academic Presentation Slides with Token–Patch Cross-Attention</h3><p>Jafar Mahmoud and Xinguo Yu · Based on the master’s thesis.</p><p class="resource"><a href="#thesis">See thesis results</a></p></div></article></section><section class="section" id="research"><h2>Research interests</h2><article class="item"><div><h3>Multimodal reasoning</h3><p>How should a model weigh text, tables, and figures when each tells only part of the story or when they disagree?</p></div></article><article class="item"><div><h3>Tool-using agents</h3><p>How can an agent trace a claim to retrieved evidence and recover when a tool returns irrelevant or incomplete information?</p></div></article><article class="item"><div><h3>Human–AI collaboration</h3><p>What feedback helps people catch mistakes and retain control over decisions in learning, research, and work?</p></div></article><aside class="highlight"><h3>Proposed research</h3><p><strong>Verifiable Evidence Sufficiency in Multimodal Document Reasoning</strong></p><p>I would compare agents that answer immediately with agents that can retrieve more evidence or abstain. With documents that contain missing or conflicting information, I would measure how often their claims are supported.</p></aside></section><section class="section" id="projects"><h2>Selected projects</h2><article class="item"><p class="meta">Master’s thesis</p><div><h3>Automated Feedback and Evaluation System for Student Presentation Slides Using Natural Language Processing and Computer Vision Techniques</h3></div></article><article class="item"><p class="meta">Dataset and validation</p><div><h3>623 slides across 50 presentations</h3><p>I kept each presentation in a single split to reduce leakage. I compared cross-attention with linear fusion, repeated runs across five seeds, and used grouped cross-validation and paired bootstrap intervals.</p></div></article><article class="item"><p class="meta">Applied research</p><div><h3>SlideAI</h3><p>I built a Flask prototype using Sentence-BERT and YOLOv11 to analyze slide text and layout, generate feedback, and export reports.</p></div></article><article class="item"><p class="meta">Research automation</p><div><h3>Literature discovery and knowledge mapping</h3><p>I authored a conference paper on finding relevant literature and organizing it into a knowledge map.</p><p class="resource"><a href="#papers">See the paper</a></p></div></article><article class="item"><p class="meta">Generative AI</p><div><h3>PixiPet AI</h3><p>I compared more than ten products to guide early decisions, contributed to planning for diffusion models, LoRA, and cloud inference, and worked with the team on React and FastAPI integration.</p></div></article><article class="item"><p class="meta">Workflow engineering</p><div><h3>AI for recurring business tasks</h3><p>At Hubei Yizheng, I build workflows to organize information, automate recurring tasks, and help teams coordinate handoffs across international projects.</p></div></article><article class="item"><p class="meta">Full-stack development</p><div><h3>Job Portal System</h3><p>For my undergraduate project, I developed a MySQL-backed web application with applicant profiles, searchable listings, and administration. I also helped document requirements and user roles.</p></div></article><article class="item"><p class="meta">Frontend development</p><div><h3>Frontend collaboration at AIC RAISE</h3><p>I contributed to web development and helped three interns organize frontend projects and develop modules.</p></div></article></section><section class="section" id="education"><h2>Education</h2><article class="item"><p class="meta">2023–2026 · Wuhan</p><div><h3>M.Eng. in Computer Science and Technology</h3><p>Central China Normal University · Faculty of Artificial Intelligence in Education</p></div></article><article class="item"><p class="meta">2019–2022 · Coimbatore</p><div><h3>B.Sc. in Information Technology</h3><p>Bharathiar University, through Rathinam College of Arts &amp; Science</p></div></article></section><section class="section" id="experience"><h2>Experience</h2><article class="item"><p class="meta">Aug 2026–present · Wuhan</p><div><h3>R&amp;D and AI Automation Developer</h3><p>Hubei Yizheng Co. Ltd. · Build AI-assisted information and workflow tools for international projects.</p></div></article><article class="item"><p class="meta">May–Jul 2026 · Hubei</p><div><h3>AI and International Business Operations Intern</h3><p>Hubei Qitianda Automobile · Supported information extraction, data organization, and export workflows.</p></div></article><article class="item"><p class="meta">2025–2026 · Hangzhou</p><div><h3>Technical Intern · PixiPet AI</h3><p>Hangzhou Bailing Technology · Contributed to product definition, technical planning, and prototype integration.</p></div></article><article class="item"><p class="meta">2020–2022 · Coimbatore</p><div><h3>Web Design and Development Intern</h3><p>AIC RAISE Business Incubator · Dec 2020–Jan 2021 and Oct 2021–Apr 2022.</p></div></article></section><section class="section" id="skills"><h2>Skills &amp; languages</h2><article class="item"><div><h3>Model development</h3><p>Python, PyTorch, Hugging Face Transformers, DeBERTa, vision transformers, Sentence-BERT, YOLO, and OpenCV.</p></div></article><article class="item"><div><h3>Experimental design</h3><p>Rubric design, dataset preparation, leakage checks, baseline comparison, group-aware validation, and bootstrap intervals.</p></div></article><article class="item"><div><h3>Software and workflows</h3><p>Flask, FastAPI, React, Node.js, REST APIs, SQL/MySQL, Git, LLM API integration, and workflow automation.</p></div></article><article class="item"><div><h3>Languages</h3><p>Arabic (native), English (Oxford Placement Test, CEFR B2), and Mandarin Chinese (HSK 3).</p></div></article></section><section class="section" id="credentials"><h2>Honors, training &amp; service</h2><article class="item"><div><h3>Honors and scholarships</h3><ul class="list"><li>Excellent International Student Award · CCNU, 2025–2026</li><li>Friendship Award · CCNU, 2024–2025</li><li>Chinese Government Scholarship (CSC Type B) · 2023–2026</li><li>Study in India Scholarship · 2019–2022</li></ul></div></article><article class="item"><div><h3>Certificates and training</h3><ul class="list"><li>Programming Essentials in Python · Cisco Networking Academy / ICT Academy, Grade A, 2021</li><li>Coursera guided projects · Introduction to Python, Create a Python Application using PyMongo and MongoDB Database, Beginning SQL Server, Introduction to Java Programming</li><li>Blockchain and Cryptocurrency Explained · University of Michigan via Coursera</li><li>Conference participation · IEEE IEIR 2025, Wuhan</li><li>Internship certificates · Hangzhou Bailing Technology, Hubei Qitianda Automobile, AIC RAISE</li></ul></div></article><article class="item"><div><h3>Volunteering</h3><ul class="list"><li>Wuhan Marathon and Wuhan Airport International Business New Town Half Marathon · Volunteer recognition, 2025</li><li>New Student Registration · CCNU, September 2024</li><li>Yang Leifeng Volunteers Association · Volunteer certificate, May 2024</li><li>Uplifting Syrian Woman · Digital media and web volunteer, 2022</li></ul></div></article></section></div></div>
+</div><div lang="zh-Hans" data-title="Jafar Mahmoud | 科研作品集" data-skip="跳转到正文"
+ data-nav="网站语言" data-top="返回顶部" hidden>
+<div class="hero wrap"><div><h1 lang="en" tabindex="-1">Jafar Mahmoud</h1>
+<p class="lead">我构建和评估能够结合文本与图像、使用工具，并说明答案有何证据支持的人工智能系统。</p>
+<div class="hero-actions"><a href="#zh-thesis" class="primary">查看硕士论文结果</a><a href="#zh-papers" class="text-link">查看论文</a></div>
+
+</div><dl class="profile"><div><dt>学历</dt><dd>计算机科学与技术工学硕士（M.Eng.）</dd></div><div><dt>院校</dt><dd>华中师范大学 · 中国武汉</dd></div><div><dt>研究方向</dt><dd>多模态人工智能 · 工具型智能体 · 人机协作</dd></div></dl></div><section class="thesis-band" id="zh-thesis"><div class="thesis-grid wrap">
+<div><h2>幻灯片评估模型能否推广到新的演示文稿？</h2><p>在硕士论文中，我为文本质量、视觉设计与整体质量制定了评分量表，并通过交叉注意力结合 DeBERTa-v3-large 的文本词元与 ViT-L/16 的图像块。</p><p class="byline">硕士论文 · 华中师范大学 · 导师：余新国教授</p></div>
+<figure class="measurements"><figcaption id="zh-thesis-table-label">幻灯片整体评分结果</figcaption>
+<table aria-labelledby="zh-thesis-table-label"><thead><tr><th scope="col">评估数据</th><th scope="col">皮尔逊 r</th><th scope="col">平均绝对误差</th></tr></thead><tbody><tr><th scope="row">留出测试集 · 63 张</th><td>0.9721</td><td>0.0188</td></tr><tr><th scope="row">外部测试集 · 24 张</th><td>0.901</td><td>0.0227</td></tr></tbody></table>
+<p class="caveat">外部测试使用了六份模型未见过的演示文稿，共 24 张幻灯片。模型在该测试集上的表现有所下降。由于样本量较小，泛化结论仍有限。</p></figure></div></section><div class="document wrap"><nav class="contents" aria-label="作品集章节"><h2>本页目录</h2><ul><li><a href="#zh-papers">已发表论文与稿件</a></li><li><a href="#zh-research">研究兴趣</a></li><li><a href="#zh-projects">代表项目</a></li><li><a href="#zh-education">教育经历</a></li><li><a href="#zh-experience">工作与实习经历</a></li><li><a href="#zh-skills">技能与语言</a></li><li><a href="#zh-credentials">荣誉、培训与服务</a></li></ul></nav><div class="entries"><section class="section" id="zh-papers"><h2>已发表论文与稿件</h2><article class="item"><p class="meta">已发表 · IEEE IEIR 2025</p><div><h3 lang="en">AI Augmented Research Task Computing: Automating Literature Discovery and Knowledge Mapping</h3><p>Jafar Mahmoud · 会议论文集，第 1–5 页。</p><p class="resource"><a href="https://doi.org/10.1109/IEIR67391.2025.11491242">查看 DOI 记录</a></p></div></article><article class="item"><p class="meta">硕士论文衍生稿件</p><div><h3 lang="en">Robust Multimodal Assessment of Academic Presentation Slides with Token–Patch Cross-Attention</h3><p>Jafar Mahmoud 与余新国 · 基于硕士论文。</p><p class="resource"><a href="#zh-thesis">查看论文评估结果</a></p></div></article></section><section class="section" id="zh-research"><h2>研究兴趣</h2><article class="item"><div><h3>多模态推理</h3><p>当文字、表格和图形各自只提供部分信息，或信息相互矛盾时，模型应如何权衡这些证据？</p></div></article><article class="item"><div><h3>具备工具调用能力的智能体</h3><p>智能体如何追溯某项结论所依据的检索证据，并在工具返回无关或不完整的信息时纠正错误？</p></div></article><article class="item"><div><h3>人机协作</h3><p>在学习、科研与工作中，什么样的反馈能帮助人们发现错误并保留决策权？</p></div></article><aside class="highlight"><h3>拟议研究</h3><p><strong>多模态文档推理中的可验证证据充分性</strong></p><p>我计划比较直接作答的智能体和能够继续检索证据或选择不作答的智能体。在文档信息缺失或相互冲突的情况下，我会衡量其回答中有多少结论得到了证据支持。</p></aside></section><section class="section" id="zh-projects"><h2>代表项目</h2><article class="item"><p class="meta">硕士论文</p><div><h3>基于自然语言处理与计算机视觉技术的学生演示文稿自动反馈与评估系统</h3></div></article><article class="item"><p class="meta">数据集与验证</p><div><h3>50 份演示文稿中的 623 张幻灯片</h3><p>为减少数据泄漏，我将同一份文稿的全部幻灯片放入同一个数据划分。我比较了交叉注意力与线性融合，使用五个随机种子重复实验，并采用按文稿分组的交叉验证和配对自助法置信区间。</p></div></article><article class="item"><p class="meta">应用研究</p><div><h3>SlideAI</h3><p>我开发了一个 Flask 原型，使用 Sentence-BERT 和 YOLOv11 分析幻灯片文本与布局，生成形成性反馈并导出报告。</p></div></article><article class="item"><p class="meta">科研流程自动化</p><div><h3>文献发现与知识图谱绘制</h3><p>我撰写了一篇会议论文，研究如何查找相关文献，并将其组织成知识图。</p><p class="resource"><a href="#zh-papers">查看论文</a></p></div></article><article class="item"><p class="meta">生成式人工智能</p><div><h3>PixiPet AI</h3><p>我比较了十余款产品，为早期产品决策提供参考，参与扩散模型、LoRA 与云端推理方案规划，并与团队共同完成 React 和 FastAPI 的原型集成。</p></div></article><article class="item"><p class="meta">工作流程开发</p><div><h3>用人工智能处理重复性业务任务</h3><p>在 Hubei Yizheng，我开发自动化流程，用于整理信息、处理重复性任务，并支持国际项目中的团队交接。</p></div></article><article class="item"><p class="meta">全栈开发</p><div><h3>招聘门户系统</h3><p>在本科项目中，我开发了基于 MySQL 的网站，包含求职者资料、职位检索和后台管理功能，并参与编写需求与用户角色文档。</p></div></article><article class="item"><p class="meta">前端开发</p><div><h3>AIC RAISE 前端协作</h3><p>我参与网站开发，并协助三位实习生组织前端项目和开发模块。</p></div></article></section><section class="section" id="zh-education"><h2>教育经历</h2><article class="item"><p class="meta">2023–2026 · 武汉</p><div><h3>计算机科学与技术工学硕士（M.Eng.）</h3><p>华中师范大学 · 人工智能教育学部</p></div></article><article class="item"><p class="meta">2019–2022 · 哥印拜陀</p><div><h3>信息技术理学学士（B.Sc.）</h3><p>印度 Bharathiar University 下属 Rathinam College of Arts &amp; Science</p></div></article></section><section class="section" id="zh-experience"><h2>工作与实习经历</h2><article class="item"><p class="meta">2026 年 8 月至今 · 武汉</p><div><h3>研发与人工智能自动化开发员</h3><p>Hubei Yizheng Co. Ltd. · 为国际项目开发辅助信息处理和工作流程的人工智能工具。</p></div></article><article class="item"><p class="meta">2026 年 5–7 月 · 湖北</p><div><h3>人工智能与国际业务运营实习生</h3><p>Hubei Qitianda Automobile · 协助信息提取、数据整理与出口业务流程优化。</p></div></article><article class="item"><p class="meta">2025–2026 · 杭州</p><div><h3>技术实习生 · PixiPet AI</h3><p>Hangzhou Bailing Technology · 参与产品定义、技术规划与原型集成。</p></div></article><article class="item"><p class="meta">2020–2022 · 哥印拜陀</p><div><h3>网页设计与开发实习生</h3><p>AIC RAISE Business Incubator · 2020 年 12 月至 2021 年 1 月，2021 年 10 月至 2022 年 4 月。</p></div></article></section><section class="section" id="zh-skills"><h2>技能与语言</h2><article class="item"><div><h3>模型开发</h3><p>Python、PyTorch、Hugging Face Transformers、DeBERTa、视觉 Transformer、Sentence-BERT、YOLO 和 OpenCV。</p></div></article><article class="item"><div><h3>实验设计</h3><p>评分量表设计、数据集准备、数据泄漏检查、基线比较、分组验证和自助法置信区间。</p></div></article><article class="item"><div><h3>软件与工作流</h3><p>Flask、FastAPI、React、Node.js、REST API、SQL / MySQL、Git、大语言模型 API 集成与流程自动化。</p></div></article><article class="item"><div><h3>语言</h3><p>阿拉伯语（母语），英语（Oxford Placement Test，CEFR B2），普通话（HSK 三级）。</p></div></article></section><section class="section" id="zh-credentials"><h2>荣誉、培训与服务</h2><article class="item"><div><h3>荣誉与奖学金</h3><ul class="list"><li>优秀国际学生奖 · 华中师范大学，2025–2026 学年</li><li>友谊奖 · 华中师范大学，2024–2025 学年</li><li>中国政府奖学金（CSC B 类） · 2023–2026</li><li>Study in India 奖学金 · 2019–2022</li></ul></div></article><article class="item"><div><h3>证书与培训</h3><ul class="list"><li>Python 编程基础 · Cisco Networking Academy / ICT Academy，A 等，2021 年</li><li>Coursera 指导项目 · Python 入门，使用 PyMongo 与 MongoDB 创建 Python 应用，SQL Server 入门，Java 编程入门</li><li>区块链与加密货币 · 密歇根大学，Coursera</li><li>IEEE IEIR 2025 参会证书 · 武汉</li><li>实习证书 · Hangzhou Bailing Technology，Hubei Qitianda Automobile，AIC RAISE</li></ul></div></article><article class="item"><div><h3>志愿服务</h3><ul class="list"><li>武汉马拉松与武汉空港国际商务新城半程马拉松 · 志愿服务表彰，2025 年</li><li>新生报到志愿服务 · 华中师范大学，2024 年 9 月</li><li>Yang Leifeng Volunteers Association · 志愿服务证书，2024 年 5 月</li><li>Uplifting Syrian Woman · 数字媒体与网站志愿者，2022 年</li></ul></div></article></section></div></div>
+</div><div lang="fr" data-title="Jafar Mahmoud | Profil de recherche" data-skip="Aller au contenu principal"
+ data-nav="Langue du site" data-top="Retour en haut" hidden>
+<div class="hero wrap"><div><h1 lang="en" tabindex="-1">Jafar Mahmoud</h1>
+<p class="lead">Je conçois et j’évalue des systèmes d’IA qui combinent texte et image, utilisent des outils et indiquent les éléments qui étayent leurs réponses.</p>
+<div class="hero-actions"><a href="#fr-thesis" class="primary">Résultats du mémoire</a><a href="#fr-papers" class="text-link">Travaux scientifiques</a></div>
+<p class="summary-label">Résumé en français. Le portfolio complet est disponible en anglais et en chinois.</p>
+</div><dl class="profile"><div><dt>Diplôme</dt><dd>Master of Engineering (M.Eng.) en informatique</dd></div><div><dt>Université</dt><dd>Central China Normal University · Wuhan, Chine</dd></div><div><dt>Spécialités</dt><dd>IA multimodale · Agents capables d’utiliser des outils · Collaboration humain–IA</dd></div></dl></div><section class="thesis-band" id="fr-thesis"><div class="thesis-grid wrap">
+<div><h2>Évaluer des diapositives issues de nouvelles présentations</h2><p>Dans mon mémoire de master, j’ai défini des critères d’évaluation du texte, de la mise en page et de la qualité globale. J’ai combiné les représentations de DeBERTa-v3-large et de ViT-L/16 par attention croisée.</p><p class="byline">Mémoire de master · Central China Normal University · Direction : Pr Xinguo Yu</p></div>
+<figure class="measurements"><figcaption id="fr-thesis-table-label">Scores globaux des diapositives</figcaption>
+<table aria-labelledby="fr-thesis-table-label"><thead><tr><th scope="col">Jeu de test</th><th scope="col">r de Pearson</th><th scope="col">MAE</th></tr></thead><tbody><tr><th scope="row">Test interne · 63 diapositives</th><td>0.9721</td><td>0.0188</td></tr><tr><th scope="row">Test externe · 24 diapositives</th><td>0.901</td><td>0.0227</td></tr></tbody></table>
+<p class="caveat">Le test externe portait sur 24 diapositives tirées de six présentations inédites. Les performances y sont inférieures et la taille de l’échantillon limite les conclusions sur la généralisation.</p></figure></div></section><div class="summary-main wrap"><section class="section" id="fr-papers"><h2>Travaux scientifiques</h2><article class="item"><p class="meta">Publié · IEEE IEIR 2025</p><div><h3 lang="en">AI Augmented Research Task Computing: Automating Literature Discovery and Knowledge Mapping</h3><p>Jafar Mahmoud · Actes de la conférence, p. 1–5.</p><p class="resource"><a href="https://doi.org/10.1109/IEIR67391.2025.11491242">Consulter le DOI</a></p></div></article><article class="item"><p class="meta">Manuscrit issu du mémoire</p><div><h3 lang="en">Robust Multimodal Assessment of Academic Presentation Slides with Token–Patch Cross-Attention</h3><p>Jafar Mahmoud et Xinguo Yu.</p><p class="resource"><a href="#fr-thesis">Voir les résultats du mémoire</a></p></div></article></section><section class="section" id="fr-research"><h2>Perspectives de recherche</h2><p>Je souhaite étudier quand un agent peut formuler une réponse suffisamment étayée, quand il doit chercher d’autres éléments et quand il doit s’abstenir. Les documents contenant des informations manquantes ou contradictoires permettraient de comparer ces stratégies.</p><p><button class="switch-full" type="button" data-language="en">Lire le portfolio complet en anglais</button></p></section></div>
+</div><div lang="de" data-title="Jafar Mahmoud | Forschungsprofil" data-skip="Zum Hauptinhalt springen"
+ data-nav="Sprache der Website" data-top="Nach oben" hidden>
+<div class="hero wrap"><div><h1 lang="en" tabindex="-1">Jafar Mahmoud</h1>
+<p class="lead">Ich entwickle und evaluiere KI-Systeme, die Text und Bilder gemeinsam verarbeiten, Werkzeuge nutzen und zeigen, auf welche Belege sich ihre Antworten stützen.</p>
+<div class="hero-actions"><a href="#de-thesis" class="primary">Ergebnisse der Masterarbeit</a><a href="#de-papers" class="text-link">Wissenschaftliche Arbeiten</a></div>
+<p class="summary-label">Deutsche Zusammenfassung. Das vollständige Portfolio ist auf Englisch und Chinesisch verfügbar.</p>
+</div><dl class="profile"><div><dt>Abschluss</dt><dd>Master of Engineering (M.Eng.) in Informatik</dd></div><div><dt>Universität</dt><dd>Central China Normal University · Wuhan, China</dd></div><div><dt>Schwerpunkte</dt><dd>Multimodale KI · Werkzeugnutzende Agenten · Zusammenarbeit von Mensch und KI</dd></div></dl></div><section class="thesis-band" id="de-thesis"><div class="thesis-grid wrap">
+<div><h2>Folien aus neuen Präsentationen bewerten</h2><p>Für meine Masterarbeit entwickelte ich ein Bewertungsraster für Textqualität, visuelle Gestaltung und Gesamtqualität. Ich verknüpfte die Repräsentationen von DeBERTa-v3-large und ViT-L/16 mittels Cross-Attention.</p><p class="byline">Masterarbeit · Central China Normal University · Betreuung: Prof. Xinguo Yu</p></div>
+<figure class="measurements"><figcaption id="de-thesis-table-label">Gesamtbewertung der Folien</figcaption>
+<table aria-labelledby="de-thesis-table-label"><thead><tr><th scope="col">Testdatensatz</th><th scope="col">Pearsons r</th><th scope="col">MAE</th></tr></thead><tbody><tr><th scope="row">Interner Test · 63 Folien</th><td>0.9721</td><td>0.0188</td></tr><tr><th scope="row">Externer Test · 24 Folien</th><td>0.901</td><td>0.0227</td></tr></tbody></table>
+<p class="caveat">Der externe Test umfasste 24 Folien aus sechs zuvor ungesehenen Präsentationen. Die Leistung fiel geringer aus. Die kleine Stichprobe begrenzt Aussagen über die Generalisierbarkeit.</p></figure></div></section><div class="summary-main wrap"><section class="section" id="de-papers"><h2>Wissenschaftliche Arbeiten</h2><article class="item"><p class="meta">Veröffentlicht · IEEE IEIR 2025</p><div><h3 lang="en">AI Augmented Research Task Computing: Automating Literature Discovery and Knowledge Mapping</h3><p>Jafar Mahmoud · Konferenzband, S. 1–5.</p><p class="resource"><a href="https://doi.org/10.1109/IEIR67391.2025.11491242">DOI aufrufen</a></p></div></article><article class="item"><p class="meta">Manuskript zur Masterarbeit</p><div><h3 lang="en">Robust Multimodal Assessment of Academic Presentation Slides with Token–Patch Cross-Attention</h3><p>Jafar Mahmoud und Xinguo Yu.</p><p class="resource"><a href="#de-thesis">Ergebnisse der Masterarbeit ansehen</a></p></div></article></section><section class="section" id="de-research"><h2>Forschungsinteressen</h2><p>Ich möchte untersuchen, wann ein KI-Agent eine Antwort ausreichend belegen kann, wann er nach weiteren Belegen suchen sollte und wann er sich einer Antwort enthalten sollte. An Dokumenten mit fehlenden oder widersprüchlichen Informationen ließen sich diese Strategien vergleichen.</p><p><button class="switch-full" type="button" data-language="en">Vollständiges Portfolio auf Englisch lesen</button></p></section></div>
+</div><div lang="da" data-title="Jafar Mahmoud | Forskningsprofil" data-skip="Gå til hovedindhold"
+ data-nav="Webstedets sprog" data-top="Til toppen" hidden>
+<div class="hero wrap"><div><h1 lang="en" tabindex="-1">Jafar Mahmoud</h1>
+<p class="lead">Jeg udvikler og evaluerer AI-systemer, der kombinerer tekst og billeder, bruger værktøjer og viser, hvilket grundlag deres svar bygger på.</p>
+<div class="hero-actions"><a href="#da-thesis" class="primary">Resultater fra specialet</a><a href="#da-papers" class="text-link">Videnskabelige arbejder</a></div>
+<p class="summary-label">Dansk resumé. Den fulde portefølje findes på engelsk og kinesisk.</p>
+</div><dl class="profile"><div><dt>Uddannelse</dt><dd>Master of Engineering (M.Eng.) i datalogi og teknologi</dd></div><div><dt>Universitet</dt><dd>Central China Normal University · Wuhan, Kina</dd></div><div><dt>Fokusområder</dt><dd>Multimodal AI · Værktøjsbrugende agenter · Samarbejde mellem mennesker og AI</dd></div></dl></div><section class="thesis-band" id="da-thesis"><div class="thesis-grid wrap">
+<div><h2>Vurdering af slides fra nye præsentationer</h2><p>I mit speciale udviklede jeg vurderingskriterier for tekst, visuelt design og samlet kvalitet. Jeg kombinerede repræsentationer fra DeBERTa-v3-large og ViT-L/16 ved hjælp af cross-attention.</p><p class="byline">Kandidatspeciale · Central China Normal University · Vejleder: professor Xinguo Yu</p></div>
+<figure class="measurements"><figcaption id="da-thesis-table-label">Samlet vurdering af slides</figcaption>
+<table aria-labelledby="da-thesis-table-label"><thead><tr><th scope="col">Testdatasæt</th><th scope="col">Pearsons r</th><th scope="col">MAE</th></tr></thead><tbody><tr><th scope="row">Internt testdatasæt · 63 slides</th><td>0.9721</td><td>0.0188</td></tr><tr><th scope="row">Eksternt testdatasæt · 24 slides</th><td>0.901</td><td>0.0227</td></tr></tbody></table>
+<p class="caveat">Den eksterne test omfattede 24 slides fra seks præsentationer, som modellen ikke tidligere havde set. Resultaterne var lavere, og det lille datasæt begrænser konklusionerne om generalisering.</p></figure></div></section><div class="summary-main wrap"><section class="section" id="da-papers"><h2>Videnskabelige arbejder</h2><article class="item"><p class="meta">Udgivet · IEEE IEIR 2025</p><div><h3 lang="en">AI Augmented Research Task Computing: Automating Literature Discovery and Knowledge Mapping</h3><p>Jafar Mahmoud · Konferencepublikation, s. 1–5.</p><p class="resource"><a href="https://doi.org/10.1109/IEIR67391.2025.11491242">Se DOI-registreringen</a></p></div></article><article class="item"><p class="meta">Manuskript baseret på specialet</p><div><h3 lang="en">Robust Multimodal Assessment of Academic Presentation Slides with Token–Patch Cross-Attention</h3><p>Jafar Mahmoud og Xinguo Yu.</p><p class="resource"><a href="#da-thesis">Se resultaterne fra specialet</a></p></div></article></section><section class="section" id="da-research"><h2>Forskningsinteresser</h2><p>Jeg vil undersøge, hvornår en AI-agent har tilstrækkeligt grundlag for at svare, hvornår den bør finde flere oplysninger, og hvornår den bør undlade at svare. Dokumenter med manglende eller modstridende oplysninger gør det muligt at sammenligne de tre strategier.</p><p><button class="switch-full" type="button" data-language="en">Læs hele porteføljen på engelsk</button></p></section></div>
+</div></main>
+<footer class="site-footer"><div class="wrap">
+<p lang="en">Jafar Mahmoud · <a href="https://github.com/iJAFARx">GitHub</a></p>
+<a href="#top" class="top-link">Back to top</a>
+</div></footer>
+<script>
+(() => {
+  const panels = Array.from(document.querySelector("main").children);
+  const nav = document.querySelector(".languages");
+  const controls = Array.from(nav.querySelectorAll("[data-language]"));
+  const skip = document.querySelector(".skip");
+  const topLink = document.querySelector(".site-footer .top-link");
+  let active = panels[0];
+
+  function showLanguage(locale) {
+    const panel = panels.find(view => view.lang === locale);
+    if (!panel) return;
+    active = panel;
+    for (const view of panels) view.hidden = view !== panel;
+    document.documentElement.lang = panel.lang;
+    document.title = panel.dataset.title;
+    skip.textContent = panel.dataset.skip;
+    nav.setAttribute("aria-label", panel.dataset.nav);
+    topLink.textContent = panel.dataset.top;
+    for (const control of controls) {
+      control.setAttribute("aria-pressed", String(control.dataset.language === panel.lang));
+    }
+  }
+
+  function followSection(hash) {
+    const fragment = hash.slice(1);
+    if (fragment.startsWith("lang-")) {
+      showLanguage(fragment.slice(5));
+      return;
+    }
+    const target = document.getElementById(fragment);
+    const panel = target?.closest("[data-title]");
+    if (!panel) return;
+    showLanguage(panel.lang);
+    target.scrollIntoView();
+  }
+
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  showLanguage(requested);
+  followSection(window.location.hash);
+  window.addEventListener("hashchange", () => followSection(window.location.hash));
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button[data-language]");
+    if (!button) return;
+    showLanguage(button.dataset.language);
+    if (button.classList.contains("switch-full")) {
+      active.querySelector("h1").focus({ preventScroll: true });
+    }
+    window.scrollTo(0, 0);
+    try {
+      window.history.replaceState(null, "", "#lang-" + active.lang);
+    } catch {
+      // Some embedded previews restrict history changes.
+    }
+  });
+})();
+</script>
+</body>
+</html>
