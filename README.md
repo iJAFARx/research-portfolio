@@ -21,6 +21,8 @@ The external test covered six unseen presentations. Its small size limits conclu
 
 I built SlideAI, a Flask prototype that combined Sentence-BERT for semantic analysis and YOLOv11 for layout detection, with slide-level feedback and report export.
 
+[Try the synthetic slide feedback demo](https://ijafarx.github.io/research-portfolio/slide-feedback-demo.html). It shows how feedback changes between two versions of a fictional research slide using three transparent checks.
+
 ### Literature discovery and knowledge mapping
 
 “AI Augmented Research Task Computing: Automating Literature Discovery and Knowledge Mapping,” IEEE IEIR 2025. [Paper record](https://doi.org/10.1109/IEIR67391.2025.11491242)
