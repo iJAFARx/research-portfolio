@@ -1,2 +1,36 @@
-# research-portfolio
-Academic research portfolio of Jafar Mahmoud.
+# Jafar Mahmoud | Research and Engineering
+
+I develop AI applications and research multimodal evaluation. I completed an M.Eng. in Computer Science and Technology at Central China Normal University, where I studied how text and visual layout can be combined to assess student presentation slides.
+
+[Research website](https://ijafarx.github.io/research-portfolio/) · [Engineering case studies](projects/README.md) · [ORCID](https://orcid.org/0009-0001-7609-0343)
+
+## Research
+
+### Multimodal assessment of presentation slides
+
+My master's thesis evaluated DeBERTa-v3-large and ViT-L/16 with token–patch cross-attention against a linear fusion baseline. I grouped the splits by presentation to reduce data leakage across the 623 slides from 50 presentations.
+
+| Evaluation set | Slides | Overall MAE | Pearson r |
+| --- | ---: | ---: | ---: |
+| Held-out test | 63 | 0.0188 | 0.9721 |
+| External test | 24 | 0.0227 | 0.901 |
+
+The external test covered six unseen presentations. Its small size limits conclusions about generalization. [Thesis summary and results](https://ijafarx.github.io/research-portfolio/#thesis)
+
+### SlideAI and presentation feedback
+
+I built SlideAI, a Flask prototype that combined Sentence-BERT for semantic analysis and YOLOv11 for layout detection, with slide-level feedback and report export. A separate [Next.js presentation-evaluation prototype](https://github.com/iJAFARx/AI-evaluation-System-for-presentations-slides) shows the web application work.
+
+### Literature discovery and knowledge mapping
+
+“AI Augmented Research Task Computing: Automating Literature Discovery and Knowledge Mapping,” IEEE IEIR 2025. [Paper record](https://doi.org/10.1109/IEIR67391.2025.11491242)
+
+## Engineering
+
+| Project | Contribution |
+| --- | --- |
+| [PixiPet AI](projects/README.md#pixipet-ai) | Generative media product research, roadmap and integration work |
+| [WhatsApp reply workflows](projects/README.md#whatsapp-reply-workflows) | Context-based draft generation and staff review |
+| [Motorcycle storefront](projects/README.md#motorcycle-storefront) | WooCommerce catalog, product pages and admin workflows |
+| [HIZETE product catalog](projects/README.md#hizete-product-catalog) | Searchable WordPress catalog, collection navigation and enquiries |
+| [Job Portal System](projects/README.md#job-portal-system) | MySQL-backed job listings, applicant profiles and administration |
