@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Review replies against fictional customer conversations and product records.">
+<title>Reply review demo | Jafar Mahmoud</title>
+<style>
+:root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #182839; background: #f5f7fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1080px; margin: auto; padding: clamp(22px, 5vw, 62px) clamp(15px, 5vw, 48px); }
+a { color: #14556c; text-underline-offset: .24em; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.07; margin: 18px 0 10px; letter-spacing: -.045em; }
+h2 { font-size: 1.16rem; }
+header p { color: #405368; max-width: 68ch; }
+.scenario-field { margin: 24px 0 16px; }
+label { font-weight: 650; }
+select, textarea, button { font: inherit; }
+select, textarea { border: 1px solid #9daebc; border-radius: 8px; background: #fff; color: inherit; }
+select { max-width: 100%; margin-left: 8px; padding: 7px 30px 7px 9px; }
+:focus-visible { outline: 3px solid #17617a; outline-offset: 3px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.panel { padding: clamp(15px, 3vw, 24px); background: #fff; border: 1px solid #d4dde7; border-radius: 12px; }
+.thread, .facts { margin: 10px 0 0; padding: 0; list-style: none; }
+.thread li { margin: 8px 0; padding: 8px 10px; border-radius: 6px; background: #edf4f7; overflow-wrap: anywhere; }
+.thread strong { display: block; font-size: .84rem; color: #3d5669; }
+.sources { margin-top: 17px; }
+.facts li { border-top: 1px solid #e2e8ef; padding: 6px 0; }
+textarea { width: 100%; min-height: 145px; margin: 8px 0 10px; padding: 10px; resize: vertical; }
+textarea[readonly] { background: #f3f6f8; }
+.note { margin: 10px 0; color: #405368; font-size: .94rem; }
+button { cursor: pointer; border: 1px solid #17617a; border-radius: 7px; background: #17617a; color: #fff; font-weight: 650; padding: 8px 14px; }
+button:disabled { cursor: default; background: #e8edf1; border-color: #c7d0d9; color: #536476; }
+.status { color: #334b60; margin-top: 12px; min-height: 1.55em; overflow-wrap: anywhere; }
+@media (max-width: 680px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../#projects">Back to Jafar’s portfolio</a>
+<h1>Reply review demo</h1>
+<p>Compare a suggested reply with the conversation and the available records. Edit the reply, then mark it reviewed. All examples are fictional and stay in this browser session.</p>
+</header>
+<div class="scenario-field">
+<label for="scenario">Example</label>
+<select id="scenario">
+<option value="availability">Availability and shipping</option>
+<option value="compatibility">Product compatibility</option>
+</select>
+</div>
+<div class="grid">
+<section class="panel" aria-labelledby="context-title">
+<h2 id="context-title">Conversation</h2>
+<ol class="thread" id="thread"></ol>
+<h2 class="sources">Records available to the reviewer</h2>
+<ul class="facts" id="facts"></ul>
+</section>
+<section class="panel" aria-labelledby="draft-label">
+<h2><label id="draft-label" for="draft">Suggested reply</label></h2>
+<textarea id="draft" aria-describedby="review-note" spellcheck="false"></textarea>
+<p id="review-note" class="note"></p>
+<button id="review" type="button">Mark reviewed</button>
+<p id="status" class="status" role="status"></p>
+</section>
+</div>
+<noscript><p>Enable JavaScript to review the examples.</p></noscript>
+</main>
+<script>
+"use strict";
+
+const cases = {
+  availability: {
+    thread: [
+      ["Customer", "Do you have twelve A14 desk lamps? We need them at the workshop next Tuesday."],
+      ["Staff", "I’ll check the stock and what dispatch can confirm."]
+    ],
+    facts: [
+      "Inventory snapshot lists 18 A14 lamps available.",
+      "Dispatch can hand over stock within two business days.",
+      "Courier arrival date is pending confirmation."
+    ],
+    draft: "We have 12 A14 lamps available for your order. Our dispatch team can hand them over within two business days. I’ll check with the courier before confirming delivery by Tuesday.",
+    note: "Check the quantity against inventory. The arrival date still needs courier confirmation."
+  },
+  compatibility: {
+    thread: [
+      ["Customer", "Can I use a C20 bracket with the second-generation shelf?"],
+      ["Staff", "Could you share the shelf’s model code? There are two versions."]
+    ],
+    facts: [
+      "C20 bracket is listed for shelf model S2-A.",
+      "Shelf model S2-B requires the C22 bracket.",
+      "The customer has provided the generation. The exact model code is pending."
+    ],
+    draft: "The C20 fits shelf model S2-A. If you have S2-B, you’ll need the C22. Could you send the model code from the label so I can confirm the right bracket?",
+    note: "Check that the reply keeps both model codes and asks for the missing one."
+  }
+};
+
+const scenario = document.getElementById("scenario");
+const thread = document.getElementById("thread");
+const facts = document.getElementById("facts");
+const draft = document.getElementById("draft");
+const note = document.getElementById("review-note");
+const review = document.getElementById("review");
+const status = document.getElementById("status");
+const states = new Map(Object.entries(cases).map(([id, example]) => [
+  id, { message: example.draft, reviewed: false }
+]));
+
+function currentState() {
+  return states.get(scenario.value);
+}
+
+function updateReviewControls() {
+  const state = currentState();
+  draft.readOnly = state.reviewed;
+  review.disabled = state.message.trim().length === 0;
+  review.textContent = state.reviewed ? "Reopen for editing" : "Mark reviewed";
+  status.textContent = state.reviewed ? "Reviewed in this demo." : "Awaiting review.";
+}
+
+function showCase() {
+  const example = cases[scenario.value];
+  thread.replaceChildren(...example.thread.map(([speaker, message]) => {
+    const item = document.createElement("li");
+    const label = document.createElement("strong");
+    label.textContent = speaker;
+    item.append(label, message);
+    return item;
+  }));
+  facts.replaceChildren(...example.facts.map(fact => {
+    const item = document.createElement("li");
+    item.textContent = fact;
+    return item;
+  }));
+  draft.value = currentState().message;
+  note.textContent = example.note;
+  updateReviewControls();
+}
+
+scenario.addEventListener("change", showCase);
+draft.addEventListener("input", () => {
+  currentState().message = draft.value;
+  review.disabled = draft.value.trim().length === 0;
+});
+review.addEventListener("click", () => {
+  const state = currentState();
+  if (!state.message.trim()) return;
+  state.reviewed = !state.reviewed;
+  updateReviewControls();
+});
+showCase();
+</script>
+</body>
+</html>

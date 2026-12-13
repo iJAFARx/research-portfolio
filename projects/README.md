@@ -20,6 +20,8 @@ Customer inquiries often depend on earlier messages and product or order context
 
 The project covers draft generation, a review queue and account-scoped storage. Staff can check product details and adjust wording before a customer sees the reply.
 
+[Try the reply review demo](https://ijafarx.github.io/research-portfolio/projects/reply-review-demo.html). Two fictional conversations show how a reviewer checks a suggested reply against available records, edits the wording, and marks it reviewed.
+
 ## Motorcycle storefront
 
 **E-commerce · WordPress, WooCommerce, PHP and JavaScript**
