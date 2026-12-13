@@ -19,7 +19,7 @@ The external test covered six unseen presentations. Its small size limits conclu
 
 ### SlideAI and presentation feedback
 
-I built SlideAI, a Flask prototype that combined Sentence-BERT for semantic analysis and YOLOv11 for layout detection, with slide-level feedback and report export. A separate [Next.js presentation-evaluation prototype](https://github.com/iJAFARx/AI-evaluation-System-for-presentations-slides) shows the web application work.
+I built SlideAI, a Flask prototype that combined Sentence-BERT for semantic analysis and YOLOv11 for layout detection, with slide-level feedback and report export.
 
 ### Literature discovery and knowledge mapping
 
