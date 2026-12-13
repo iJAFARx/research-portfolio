@@ -8,6 +8,7 @@
 | [HIZETE product catalog](#hizete-product-catalog) | [Live catalog](https://hizetegroup.com/materials/) |
 | [Cascade Motors](#motorcycle-storefront) | [Live storefront](https://cascade-bike.store/) |
 | [PixiPet AI](#pixipet-ai) | Team internship case study |
+| [Local project search](#local-project-search) | Codex-assisted integration case study |
 | [Job Portal System](#job-portal-system) | Undergraduate application case study |
 
 ## PixiPet AI
@@ -49,6 +50,14 @@ I worked on a WordPress catalog that helps buyers find architectural materials b
 The live catalog supports search, comparison, and a quotation list. For a concrete example, search for **40 Corrugated Grating** and open its product page to find the specifications and technical sheets.
 
 [Public catalog](https://hizetegroup.com/materials/) · [Example product page](https://hizetegroup.com/fluted-wall-panels/FlutedWallPanel/115.html)
+
+## Local project search
+
+**Developer tooling · Python, SQLite full-text search, and Graphify**
+
+I built a local search workspace with Codex to make it easier to find decisions and source material across software projects. The integration brings together a SQLite full-text index, project graphs, a local viewer, and read-only MCP tools. It uses [Graphify](https://github.com/Graphify-Labs/graphify) for graph extraction.
+
+The search layer returns excerpts with a source location and keeps the current revision in search results. That matters when an old draft and its replacement both exist. I reran 11 search tests with fixtures covering revised documents, missing source files, and source locations in different formats. The integration and indexed workspace remain local.
 
 ## Job Portal System
 
