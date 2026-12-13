@@ -4,6 +4,14 @@ I develop AI applications and research multimodal evaluation. I completed an M.E
 
 [Research website](https://ijafarx.github.io/research-portfolio/) · [Engineering case studies](projects/README.md) · [ORCID](https://orcid.org/0009-0001-7609-0343)
 
+## Start here
+
+| If you want to see | Open |
+| --- | --- |
+| Runnable Python and tests | [Grouped Evaluation Lab](https://github.com/iJAFARx/grouped-evaluation-lab) |
+| A browser demo of a human review workflow | [Reply review](https://ijafarx.github.io/research-portfolio/projects/reply-review-demo.html) |
+| Public web projects and my contribution | [Engineering case studies](projects/README.md) |
+
 ## Research
 
 ### Multimodal assessment of presentation slides
@@ -33,6 +41,6 @@ I built SlideAI, a Flask prototype that combined Sentence-BERT for semantic anal
 | --- | --- |
 | [PixiPet AI](projects/README.md#pixipet-ai) | Generative media product research, roadmap and integration work |
 | [WhatsApp reply workflows](projects/README.md#whatsapp-reply-workflows) | Context-based draft generation and staff review |
-| [Motorcycle storefront](projects/README.md#motorcycle-storefront) | WooCommerce catalog, product pages and admin workflows |
-| [HIZETE product catalog](projects/README.md#hizete-product-catalog) | Searchable WordPress catalog, collection navigation and enquiries |
+| [Cascade Motors](projects/README.md#motorcycle-storefront) | WooCommerce catalog, product pages and quotation flow · [Live storefront](https://cascade-bike.store/) |
+| [HIZETE product catalog](projects/README.md#hizete-product-catalog) | Searchable WordPress catalog, collection navigation and enquiries · [Live catalog](https://hizetegroup.com/materials/) |
 | [Job Portal System](projects/README.md#job-portal-system) | MySQL-backed job listings, applicant profiles and administration |
