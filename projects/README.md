@@ -1,6 +1,14 @@
 # Selected engineering projects
 
-[Research portfolio](https://ijafarx.github.io/research-portfolio/) · [Research and publications](../README.md)
+[Portfolio website](https://ijafarx.github.io/research-portfolio/) · [Research and publications](../README.md)
+
+| Project | Evidence |
+| --- | --- |
+| [WhatsApp reply workflows](#whatsapp-reply-workflows) | [Interactive demo](https://ijafarx.github.io/research-portfolio/projects/reply-review-demo.html) |
+| [HIZETE product catalog](#hizete-product-catalog) | [Live catalog](https://hizetegroup.com/materials/) |
+| [Cascade Motors](#motorcycle-storefront) | [Live storefront](https://cascade-bike.store/) |
+| [PixiPet AI](#pixipet-ai) | Team internship case study |
+| [Job Portal System](#job-portal-system) | Undergraduate application case study |
 
 ## PixiPet AI
 
@@ -24,21 +32,23 @@ The project covers draft generation, a review queue and account-scoped storage. 
 
 ## Motorcycle storefront
 
-**E-commerce · WordPress, WooCommerce, PHP and JavaScript**
+**Cascade Motors · WordPress, WooCommerce, PHP and JavaScript**
 
-I worked on a motorcycle storefront with a custom WordPress theme and a WooCommerce catalog. The work brought product specifications, media galleries and enquiry paths into the same storefront. I also worked on the admin side so catalog and enquiry updates could be made through WordPress.
+Vehicle buyers need to compare models and request a quote before committing to an order. I worked on the WooCommerce catalog and customer-facing theme, including category pages, image galleries and product specifications. A companion plugin supports the quotation list and staff tools. Editors can update catalog content in WordPress.
 
-Local checks covered product routes and responsive layouts at desktop and mobile widths.
+Follow a listing from the storefront to the LX250R product page to see how the catalog, gallery and specifications fit together. Local development checks also covered responsive layouts and product routes.
+
+[Live storefront](https://cascade-bike.store/) · [Example product page](https://cascade-bike.store/product/lx250r-motocross/)
 
 ## HIZETE product catalog
 
 **Catalog engineering · WordPress and PHP**
 
-I worked on a site that lets buyers browse architectural materials by collection, look up product models and submit an enquiry. My contribution included a WordPress catalog workflow, searchable product pages and responsive navigation.
+I worked on a WordPress catalog that helps buyers find architectural materials by family, collection, or model. My contribution covered catalog organization, searchable product pages, and responsive navigation. I worked with structured product and category records so collection pages and search could point to the same product page.
 
-A technical challenge was preserving product and category relationships during import so visitors could reach the same products from collection pages and search.
+The live catalog supports search, comparison, and a quotation list. For a concrete example, search for **40 Corrugated Grating** and open its product page to find the specifications and technical sheets.
 
-[Public catalog](https://hizetegroup.com/materials/)
+[Public catalog](https://hizetegroup.com/materials/) · [Example product page](https://hizetegroup.com/fluted-wall-panels/FlutedWallPanel/115.html)
 
 ## Job Portal System
 
