@@ -7,17 +7,17 @@
 | [WhatsApp reply workflows](#whatsapp-reply-workflows) | [Interactive demo](https://ijafarx.github.io/research-portfolio/projects/reply-review-demo.html) |
 | [HIZETE product catalog](#hizete-product-catalog) | [Live catalog](https://hizetegroup.com/materials/) |
 | [Cascade Motors](#motorcycle-storefront) | [Live storefront](https://cascade-bike.store/) |
-| [PixiPet AI](#pixipet-ai) | Team internship case study |
+| [PixiPet AI](#pixipet-ai) | AI product management and prototype integration |
 | [Local project search](#local-project-search) | Codex-assisted integration case study |
 | [Job Portal System](#job-portal-system) | Undergraduate application case study |
 
 ## PixiPet AI
 
-**Generative media · Internship project**
+**AI Product Manager · Hangzhou Bailing Technology · October 2025 – May 2026**
 
 PixiPet AI helps people turn a pet photo into a stylized image or short video. Starting with a photo and a template lets users specify the scene without writing a prompt from scratch.
 
-I compared more than ten AI products to inform the initial roadmap. I worked with the team on React and backend API integration and contributed to planning for diffusion models, LoRA and cloud inference. My work covered both the product flow and how the interface would hand generation requests to the backend.
+I led problem definition, product positioning and the initial roadmap. I compared more than ten AI products to decide which features to prioritize. I contributed to technical planning for diffusion models, LoRA and cloud GPU inference and worked with the engineering team on React and FastAPI integration.
 
 [Academic portfolio entry](https://ijafarx.github.io/research-portfolio/#projects)
 
